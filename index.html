@@ -98,7 +98,7 @@
         <div id="view">
             <div id="shapeName">請點選左邊</div>
             <div id="canvas-container"></div>
-            <div id="info">拖曳旋轉 · 滾輪放大縮小</div>
+            <div id="info">拖曳自由翻轉 · 滾輪放大縮小</div>
             <div id="error">圖形載入失敗</div>
         </div>
     </div>
@@ -132,10 +132,16 @@
 
             const controls = new OrbitControls(camera, renderer.domElement);
             controls.enableDamping = true;
-            controls.dampingFactor = 0.1;
+            controls.dampingFactor = 0.08;
             controls.minDistance = 2.5;
-            controls.maxDistance = 15;
+            controls.maxDistance = 18;
             controls.target.set(0, 1, 0);
+
+            // 允許完全自由翻轉（無極角限制，可以整個翻過來）
+            controls.minPolarAngle = 0;
+            controls.maxPolarAngle = Math.PI;
+            controls.minAzimuthAngle = -Infinity;
+            controls.maxAzimuthAngle = Infinity;
 
             let currentGroup = null;
             const nameMap = ['','','','三','四','五','六','七','八','九','十'];
@@ -187,14 +193,12 @@
                 if (type === 'cylinder') {
                     faceGeo = new THREE.CylinderGeometry(1.2, 1.2, 2.2, 64);
                     name = '圓柱';
-                    // 只畫上下兩個圓
                     group.add(createCircle(1.2, 1.1));
                     group.add(createCircle(1.2, -1.1));
                 } else if (type === 'cone') {
                     faceGeo = new THREE.ConeGeometry(1.4, 2.4, 64);
                     name = '圓錐';
                     color = 0xd97706;
-                    // 只畫底圓
                     group.add(createCircle(1.4, -1.2));
                 } else if (type === 'prism') {
                     faceGeo = new THREE.CylinderGeometry(1.2, 1.2, 2.2, sides);
@@ -209,7 +213,6 @@
                     group.add(new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0x1e2937 })));
                 }
 
-                // 半透明面
                 const faceMat = new THREE.MeshPhongMaterial({
                     color: color,
                     transparent: true,
