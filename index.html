@@ -6,69 +6,36 @@
     <title>高雄市路竹區下坑國民小學 - 幾何形體互動工具</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        body { margin: 0; overflow: hidden; font-family: system-ui, -apple-system, sans-serif; }
-        #canvas-container { width: 100vw; height: 100vh; }
+        body { margin: 0; overflow: hidden; font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; }
+        #canvas-container { position: absolute; left: 230px; top: 0; right: 0; bottom: 0; }
         .sidebar {
-            position: fixed;
-            top: 0; left: 0;
-            width: 230px;
-            height: 100vh;
-            background: #ffffff;
-            border-right: 1px solid #e5e7eb;
-            overflow-y: auto;
-            padding: 18px 14px;
-            z-index: 10;
-            box-shadow: 2px 0 12px rgba(0,0,0,0.06);
+            position: fixed; top: 0; left: 0; width: 230px; height: 100vh;
+            background: #ffffff; border-right: 1px solid #e5e7eb; overflow-y: auto;
+            padding: 18px 14px; z-index: 10; box-shadow: 2px 0 12px rgba(0,0,0,0.06);
         }
         .sidebar h1 { font-size: 17px; font-weight: 700; margin-bottom: 4px; color: #111827; }
         .sidebar .sub { font-size: 12px; color: #6b7280; margin-bottom: 14px; }
         .sidebar h2 { font-size: 14px; font-weight: 600; margin: 14px 0 8px; color: #374151; }
         .btn {
-            display: block;
-            width: 100%;
-            text-align: left;
-            padding: 8px 12px;
-            margin-bottom: 5px;
-            border-radius: 8px;
-            font-size: 14px;
-            cursor: pointer;
-            border: 1px solid #e5e7eb;
-            background: #fafafa;
-            transition: all 0.15s;
+            display: block; width: 100%; text-align: left; padding: 8px 12px; margin-bottom: 5px;
+            border-radius: 8px; font-size: 14px; cursor: pointer; border: 1px solid #e5e7eb;
+            background: #fafafa; transition: all 0.15s;
         }
         .btn:hover { background: #eff6ff; border-color: #93c5fd; transform: translateX(2px); }
         .btn.active { background: #dbeafe; border-color: #3b82f6; font-weight: 600; }
         .btn.prism { border-left: 4px solid #3b82f6; }
         .btn.pyramid { border-left: 4px solid #f59e0b; }
         #info {
-            position: fixed;
-            bottom: 16px;
-            left: 250px;
-            background: rgba(17, 24, 39, 0.75);
-            color: white;
-            padding: 8px 14px;
-            border-radius: 10px;
-            font-size: 13px;
-            z-index: 10;
-            backdrop-filter: blur(4px);
+            position: fixed; bottom: 16px; left: 250px;
+            background: rgba(17, 24, 39, 0.75); color: white;
+            padding: 8px 14px; border-radius: 10px; font-size: 13px; z-index: 10;
         }
         #shapeName {
-            position: fixed;
-            top: 16px;
-            left: 250px;
-            background: white;
-            padding: 8px 16px;
-            border-radius: 10px;
-            font-size: 18px;
-            font-weight: 700;
-            color: #1f2937;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-            z-index: 10;
+            position: fixed; top: 16px; left: 250px; background: white;
+            padding: 8px 16px; border-radius: 10px; font-size: 18px; font-weight: 700;
+            color: #1f2937; box-shadow: 0 2px 8px rgba(0,0,0,0.08); z-index: 10;
         }
-        .reset-btn {
-            background: #f3f4f6;
-            margin-top: 18px;
-        }
+        .reset-btn { background: #f3f4f6; margin-top: 18px; }
         .reset-btn:hover { background: #e5e7eb; }
     </style>
 </head>
@@ -78,28 +45,28 @@
         <p class="sub">點選左邊，右邊顯示 3D 圖形</p>
 
         <h2>柱體</h2>
-        <button class="btn prism" data-type="cylinder" onclick="showShape(this)">圓柱</button>
-        <button class="btn prism" data-type="prism" data-sides="3" onclick="showShape(this)">三角柱</button>
-        <button class="btn prism" data-type="prism" data-sides="4" onclick="showShape(this)">四角柱</button>
-        <button class="btn prism" data-type="prism" data-sides="5" onclick="showShape(this)">五角柱</button>
-        <button class="btn prism" data-type="prism" data-sides="6" onclick="showShape(this)">六角柱</button>
-        <button class="btn prism" data-type="prism" data-sides="7" onclick="showShape(this)">七角柱</button>
-        <button class="btn prism" data-type="prism" data-sides="8" onclick="showShape(this)">八角柱</button>
-        <button class="btn prism" data-type="prism" data-sides="9" onclick="showShape(this)">九角柱</button>
-        <button class="btn prism" data-type="prism" data-sides="10" onclick="showShape(this)">十角柱</button>
+        <button class="btn prism" data-type="cylinder">圓柱</button>
+        <button class="btn prism" data-type="prism" data-sides="3">三角柱</button>
+        <button class="btn prism" data-type="prism" data-sides="4">四角柱</button>
+        <button class="btn prism" data-type="prism" data-sides="5">五角柱</button>
+        <button class="btn prism" data-type="prism" data-sides="6">六角柱</button>
+        <button class="btn prism" data-type="prism" data-sides="7">七角柱</button>
+        <button class="btn prism" data-type="prism" data-sides="8">八角柱</button>
+        <button class="btn prism" data-type="prism" data-sides="9">九角柱</button>
+        <button class="btn prism" data-type="prism" data-sides="10">十角柱</button>
 
         <h2>錐體</h2>
-        <button class="btn pyramid" data-type="cone" onclick="showShape(this)">圓錐</button>
-        <button class="btn pyramid" data-type="pyramid" data-sides="3" onclick="showShape(this)">三角錐</button>
-        <button class="btn pyramid" data-type="pyramid" data-sides="4" onclick="showShape(this)">四角錐</button>
-        <button class="btn pyramid" data-type="pyramid" data-sides="5" onclick="showShape(this)">五角錐</button>
-        <button class="btn pyramid" data-type="pyramid" data-sides="6" onclick="showShape(this)">六角錐</button>
-        <button class="btn pyramid" data-type="pyramid" data-sides="7" onclick="showShape(this)">七角錐</button>
-        <button class="btn pyramid" data-type="pyramid" data-sides="8" onclick="showShape(this)">八角錐</button>
-        <button class="btn pyramid" data-type="pyramid" data-sides="9" onclick="showShape(this)">九角錐</button>
-        <button class="btn pyramid" data-type="pyramid" data-sides="10" onclick="showShape(this)">十角錐</button>
+        <button class="btn pyramid" data-type="cone">圓錐</button>
+        <button class="btn pyramid" data-type="pyramid" data-sides="3">三角錐</button>
+        <button class="btn pyramid" data-type="pyramid" data-sides="4">四角錐</button>
+        <button class="btn pyramid" data-type="pyramid" data-sides="5">五角錐</button>
+        <button class="btn pyramid" data-type="pyramid" data-sides="6">六角錐</button>
+        <button class="btn pyramid" data-type="pyramid" data-sides="7">七角錐</button>
+        <button class="btn pyramid" data-type="pyramid" data-sides="8">八角錐</button>
+        <button class="btn pyramid" data-type="pyramid" data-sides="9">九角錐</button>
+        <button class="btn pyramid" data-type="pyramid" data-sides="10">十角錐</button>
 
-        <button class="btn reset-btn" onclick="resetView()">重設視角</button>
+        <button class="btn reset-btn" id="resetBtn">重設視角</button>
     </div>
 
     <div id="shapeName">請點選左邊形體</div>
@@ -112,100 +79,101 @@
 
         const container = document.getElementById('canvas-container');
         const nameEl = document.getElementById('shapeName');
+
         const scene = new THREE.Scene();
         scene.background = new THREE.Color(0xf8fafc);
 
-        const camera = new THREE.PerspectiveCamera(50, (window.innerWidth - 230) / window.innerHeight, 0.1, 100);
+        const camera = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 0.1, 100);
         camera.position.set(5, 4, 6);
 
         const renderer = new THREE.WebGLRenderer({ antialias: true });
-        renderer.setPixelRatio(window.devicePixelRatio);
-        renderer.setSize(window.innerWidth - 230, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(container.clientWidth, container.clientHeight);
         renderer.shadowMap.enabled = true;
         container.appendChild(renderer.domElement);
 
-        // 光源
-        scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-        const dir = new THREE.DirectionalLight(0xffffff, 0.9);
-        dir.position.set(8, 12, 6);
-        dir.castShadow = true;
+        scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+        const dir = new THREE.DirectionalLight(0xffffff, 0.85);
+        dir.position.set(6, 10, 8);
         scene.add(dir);
-        const fill = new THREE.DirectionalLight(0xffffff, 0.3);
-        fill.position.set(-5, 3, -4);
-        scene.add(fill);
 
-        // 地面
-        const grid = new THREE.GridHelper(20, 20, 0xd1d5db, 0xe5e7eb);
+        const grid = new THREE.GridHelper(16, 16, 0xd1d5db, 0xe5e7eb);
         scene.add(grid);
 
         const controls = new OrbitControls(camera, renderer.domElement);
         controls.enableDamping = true;
         controls.dampingFactor = 0.08;
         controls.minDistance = 3;
-        controls.maxDistance = 20;
+        controls.maxDistance = 18;
         controls.target.set(0, 1.1, 0);
 
         let currentMesh = null;
         const nameMap = ['', '', '', '三', '四', '五', '六', '七', '八', '九', '十'];
 
-        function makeMaterial() {
-            return new THREE.MeshPhongMaterial({
-                color: 0x3b82f6,
-                shininess: 60,
-                transparent: true,
-                opacity: 0.95
-            });
-        }
-
-        window.showShape = function(btn) {
-            // 清掉舊的
+        function showShape(btn) {
             if (currentMesh) {
                 scene.remove(currentMesh);
                 currentMesh.geometry.dispose();
                 currentMesh.material.dispose();
+                currentMesh = null;
             }
 
             document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
 
             const type = btn.dataset.type;
-            const sides = parseInt(btn.dataset.sides) || 0;
-            let geo, name;
+            const sides = parseInt(btn.dataset.sides || '0', 10);
+            let geo, name, color = 0x3b82f6;
 
             if (type === 'cylinder') {
-                geo = new THREE.CylinderGeometry(1.3, 1.3, 2.4, 48);
+                geo = new THREE.CylinderGeometry(1.25, 1.25, 2.4, 48);
                 name = '圓柱';
             } else if (type === 'cone') {
-                geo = new THREE.ConeGeometry(1.5, 2.6, 48);
+                geo = new THREE.ConeGeometry(1.45, 2.6, 48);
                 name = '圓錐';
+                color = 0xf59e0b;
             } else if (type === 'prism') {
-                geo = new THREE.CylinderGeometry(1.3, 1.3, 2.4, sides);
+                geo = new THREE.CylinderGeometry(1.25, 1.25, 2.4, sides);
                 name = nameMap[sides] + '角柱';
             } else if (type === 'pyramid') {
-                geo = new THREE.CylinderGeometry(0, 1.6, 2.6, sides);
+                geo = new THREE.CylinderGeometry(0, 1.55, 2.6, sides);
                 name = nameMap[sides] + '角錐';
+                color = 0xf59e0b;
             }
 
-            const mat = makeMaterial();
-            // 稚體用藍色，錐體用橙色
-            if (type === 'cone' || type === 'pyramid') mat.color.set(0xf59e0b);
+            const mat = new THREE.MeshPhongMaterial({
+                color: color,
+                shininess: 50,
+                side: THREE.DoubleSide
+            });
 
             currentMesh = new THREE.Mesh(geo, mat);
-            currentMesh.castShadow = true;
-            currentMesh.receiveShadow = true;
             currentMesh.position.y = 1.2;
             scene.add(currentMesh);
 
             nameEl.textContent = name;
             controls.target.set(0, 1.1, 0);
-            controls.update();
-        };
+        }
 
-        window.resetView = function() {
+        function resetView() {
             camera.position.set(5, 4, 6);
             controls.target.set(0, 1.1, 0);
-            controls.update();
-        };
+        }
+
+        // 綁定按鈕事件
+        document.querySelectorAll('.btn[data-type]').forEach(btn => {
+            btn.addEventListener('click', () => showShape(btn));
+        });
+        document.getElementById('resetBtn').addEventListener('click', resetView);
+
+        function onResize() {
+            const w = container.clientWidth;
+            const h = container.clientHeight;
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h);
+        }
+        window.addEventListener('resize', onResize);
 
         function animate() {
             requestAnimationFrame(animate);
@@ -214,12 +182,9 @@
         }
         animate();
 
-        window.addEventListener('resize', () => {
-            const w = window.innerWidth - 230;
-            camera.aspect = w / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(w, window.innerHeight);
-        });
+        // 預設顯示圓柱
+        const first = document.querySelector('[data-type="cylinder"]');
+        if (first) showShape(first);
     </script>
 </body>
 </html>
