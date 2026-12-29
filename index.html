@@ -122,8 +122,8 @@
             renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
             container.appendChild(renderer.domElement);
 
-            scene.add(new THREE.AmbientLight(0xffffff, 0.65));
-            const dir = new THREE.DirectionalLight(0xffffff, 0.8);
+            scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+            const dir = new THREE.DirectionalLight(0xffffff, 0.6);
             dir.position.set(5, 8, 6);
             scene.add(dir);
 
@@ -137,7 +137,7 @@
             controls.maxDistance = 15;
             controls.target.set(0, 1, 0);
 
-            let currentMesh = null;
+            let currentGroup = null;
             const nameMap = ['','','','三','四','五','六','七','八','九','十'];
 
             function resize() {
@@ -152,10 +152,13 @@
             resize();
 
             function showShape(btn) {
-                if (currentMesh) {
-                    scene.remove(currentMesh);
-                    currentMesh.geometry.dispose();
-                    currentMesh.material.dispose();
+                if (currentGroup) {
+                    scene.remove(currentGroup);
+                    currentGroup.traverse(obj => {
+                        if (obj.geometry) obj.geometry.dispose();
+                        if (obj.material) obj.material.dispose();
+                    });
+                    currentGroup = null;
                 }
 
                 document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
@@ -181,10 +184,30 @@
                     color = 0xd97706;
                 }
 
-                const mat = new THREE.MeshPhongMaterial({ color, shininess: 40, side: THREE.DoubleSide });
-                currentMesh = new THREE.Mesh(geo, mat);
-                currentMesh.position.y = 1.1;
-                scene.add(currentMesh);
+                // 半透明面
+                const faceMat = new THREE.MeshPhongMaterial({
+                    color: color,
+                    transparent: true,
+                    opacity: 0.25,
+                    side: THREE.DoubleSide,
+                    shininess: 30,
+                    depthWrite: false
+                });
+
+                // 邊線
+                const edges = new THREE.EdgesGeometry(geo, 1);
+                const lineMat = new THREE.LineBasicMaterial({ color: 0x1e2937, linewidth: 1 });
+
+                const group = new THREE.Group();
+                const mesh = new THREE.Mesh(geo, faceMat);
+                const lines = new THREE.LineSegments(edges, lineMat);
+
+                group.add(mesh);
+                group.add(lines);
+                group.position.y = 1.1;
+
+                currentGroup = group;
+                scene.add(group);
 
                 nameEl.textContent = name;
                 controls.target.set(0, 1, 0);
