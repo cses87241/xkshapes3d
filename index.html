@@ -4,13 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>高雄市路竹區下坑國民小學 - 幾何形體</title>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: system-ui, -apple-system, sans-serif; background: #f1f5f9; overflow: hidden; }
         #app { display: flex; height: 100vh; width: 100vw; }
         #sidebar {
             width: 200px;
-            min-width: 160px;
+            min-width: 140px;
             background: white;
             border-right: 1px solid #e2e8f0;
             overflow-y: auto;
@@ -49,10 +57,10 @@
         #error {
             position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
             background: #fef2f2; color: #b91c1c; padding: 16px; border-radius: 8px;
-            text-align: center; display: none; max-width: 80%;
+            text-align: center; display: none; max-width: 80%; font-size: 13px;
         }
         @media (max-width: 640px) {
-            #sidebar { width: 140px; min-width: 120px; padding: 8px 6px; }
+            #sidebar { width: 130px; min-width: 110px; padding: 8px 6px; }
             .btn { font-size: 12px; padding: 6px 8px; }
             #shapeName { font-size: 14px; }
         }
@@ -91,19 +99,19 @@
             <div id="shapeName">請點選左邊</div>
             <div id="canvas-container"></div>
             <div id="info">拖曳旋轉 · 滾輪放大縮小</div>
-            <div id="error">圖形載入失敗，請刷新頁面或檢查網路</div>
+            <div id="error">圖形載入失敗</div>
         </div>
     </div>
 
     <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+        const container = document.getElementById('canvas-container');
+        const nameEl = document.getElementById('shapeName');
+        const errorEl = document.getElementById('error');
+
         try {
-            const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
-            const { OrbitControls } = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js');
-
-            const container = document.getElementById('canvas-container');
-            const nameEl = document.getElementById('shapeName');
-            const errorEl = document.getElementById('error');
-
             const scene = new THREE.Scene();
             scene.background = new THREE.Color(0xf8fafc);
 
@@ -197,13 +205,12 @@
             const firstBtn = document.querySelector('[data-type="cylinder"]');
             if (firstBtn) showShape(firstBtn);
 
-            // 再強制調整一次尺寸
-            setTimeout(resize, 300);
+            setTimeout(resize, 200);
 
         } catch (e) {
             console.error(e);
-            document.getElementById('error').style.display = 'block';
-            document.getElementById('error').textContent = '載入失敗：' + e.message;
+            errorEl.style.display = 'block';
+            errorEl.textContent = '載入失敗：' + e.message;
         }
     </script>
 </body>
