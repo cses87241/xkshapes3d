@@ -151,6 +151,21 @@
             window.addEventListener('resize', resize);
             resize();
 
+            // 建立圓形輪廓線
+            function createCircle(radius, y, segments = 64) {
+                const points = [];
+                for (let i = 0; i <= segments; i++) {
+                    const theta = (i / segments) * Math.PI * 2;
+                    points.push(new THREE.Vector3(
+                        Math.cos(theta) * radius,
+                        y,
+                        Math.sin(theta) * radius
+                    ));
+                }
+                const geo = new THREE.BufferGeometry().setFromPoints(points);
+                return new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0x1e2937 }));
+            }
+
             function showShape(btn) {
                 if (currentGroup) {
                     scene.remove(currentGroup);
@@ -166,29 +181,35 @@
 
                 const type = btn.dataset.type;
                 const sides = parseInt(btn.dataset.sides || '0', 10);
-                let faceGeo, edgeGeo, name, color = 0x2563eb;
+                let faceGeo, name, color = 0x2563eb;
+                const group = new THREE.Group();
 
                 if (type === 'cylinder') {
-                    faceGeo = new THREE.CylinderGeometry(1.2, 1.2, 2.2, 48);
-                    edgeGeo = new THREE.CylinderGeometry(1.2, 1.2, 2.2, 8); // 較少垂直線
+                    faceGeo = new THREE.CylinderGeometry(1.2, 1.2, 2.2, 64);
                     name = '圓柱';
+                    // 只畫上下兩個圓
+                    group.add(createCircle(1.2, 1.1));
+                    group.add(createCircle(1.2, -1.1));
                 } else if (type === 'cone') {
-                    faceGeo = new THREE.ConeGeometry(1.4, 2.4, 48);
-                    edgeGeo = new THREE.ConeGeometry(1.4, 2.4, 8);
+                    faceGeo = new THREE.ConeGeometry(1.4, 2.4, 64);
                     name = '圓錐';
                     color = 0xd97706;
+                    // 只畫底圓
+                    group.add(createCircle(1.4, -1.2));
                 } else if (type === 'prism') {
                     faceGeo = new THREE.CylinderGeometry(1.2, 1.2, 2.2, sides);
-                    edgeGeo = faceGeo;
                     name = nameMap[sides] + '角柱';
+                    const edges = new THREE.EdgesGeometry(faceGeo);
+                    group.add(new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0x1e2937 })));
                 } else if (type === 'pyramid') {
                     faceGeo = new THREE.CylinderGeometry(0, 1.5, 2.4, sides);
-                    edgeGeo = faceGeo;
                     name = nameMap[sides] + '角錐';
                     color = 0xd97706;
+                    const edges = new THREE.EdgesGeometry(faceGeo);
+                    group.add(new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0x1e2937 })));
                 }
 
-                // 半透明面（高細分）
+                // 半透明面
                 const faceMat = new THREE.MeshPhongMaterial({
                     color: color,
                     transparent: true,
@@ -198,16 +219,8 @@
                     depthWrite: false
                 });
 
-                // 邊線（使用較少分割的 geometry）
-                const edges = new THREE.EdgesGeometry(edgeGeo, 15);
-                const lineMat = new THREE.LineBasicMaterial({ color: 0x1e2937 });
-
-                const group = new THREE.Group();
                 const mesh = new THREE.Mesh(faceGeo, faceMat);
-                const lines = new THREE.LineSegments(edges, lineMat);
-
                 group.add(mesh);
-                group.add(lines);
                 group.position.y = 1.1;
 
                 currentGroup = group;
